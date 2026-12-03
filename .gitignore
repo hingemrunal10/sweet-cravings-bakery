@@ -16,6 +16,7 @@ media/
 # Secrets
 .env
 .env.*
+.env.example
 
 # Editors
 .vscode/
