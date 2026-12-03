@@ -1,0 +1,599 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sweet Cravings Bakery | Every Bite Tells a Story</title>
+    <meta name="description" content="Discover handcrafted cakes, pastries and sweet treats at Sweet Cravings Bakery.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/onepage.css' %}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <a href="#home" class="brand">
+        <span class="brand-icon"><i class="fa-solid fa-cake-candles"></i></span>
+        <span>
+            <strong>Sweet Cravings</strong>
+            <small>ARTISAN BAKERY</small>
+        </span>
+    </a>
+
+    <button class="menu-toggle" id="menu-toggle" type="button"
+            aria-label="Open navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="navigation" id="navbar-menu">
+        <a href="#home">Home</a>
+        <a href="#experience">Flavours</a>
+        <a href="#collection">Our Menu</a>
+        <a href="#about">About Us</a>
+        <a href="#build">Build Your Cake</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="header-order" id="open-cart" type="button">
+        <i class="fa-solid fa-bag-shopping"></i>
+        My Order <span id="cart-count">0</span>
+    </button>
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="one-hero" id="home">
+        <div class="one-hero-content">
+            <span class="eyebrow"><span></span> FRESHLY BAKED WITH LOVE</span>
+
+            <h1>A little taste<br>of <em>happiness.</em></h1>
+
+            <p>
+                Beautifully crafted cakes, delicate pastries and
+                irresistible treats made to turn your everyday
+                moments into something special.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#collection" class="primary-button">
+                    Explore Our Menu <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="#about" class="secondary-button">Our Story</a>
+            </div>
+
+            <div class="hero-note">
+                <i class="fa-solid fa-heart"></i>
+                Made fresh. Served with love.
+            </div>
+        </div>
+
+        <div class="one-hero-visual">
+            <div class="hero-image-frame">
+                <img
+                    src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85"
+                    alt="Chocolate celebration cake"
+                >
+            </div>
+
+            <div class="hero-floating-card">
+                <span class="floating-icon"><i class="fa-solid fa-heart"></i></span>
+                <span>
+                    <strong>Made with love</strong>
+                    <small>In every single bite</small>
+                </span>
+            </div>
+
+            <span class="hero-sparkle sparkle-one">✦</span>
+            <span class="hero-sparkle sparkle-two">✧</span>
+        </div>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+    <section class="promise-strip">
+        <div><i class="fa-solid fa-cake-candles"></i> Freshly Baked</div>
+        <div><i class="fa-solid fa-heart"></i> Made with Love</div>
+        <div><i class="fa-solid fa-star"></i> Specially Crafted</div>
+        <div><i class="fa-solid fa-gift"></i> Perfect for Celebrations</div>
+    </section>
+
+
+    <!-- FLAVOUR EXPERIENCE -->
+    <section class="one-section experience-section" id="experience">
+        <div class="section-heading">
+            <span class="eyebrow">THE FLAVOUR EXPERIENCE</span>
+            <h2>Find your kind of <em>sweetness.</em></h2>
+            <p>Discover some of our favourite handcrafted creations.</p>
+        </div>
+
+        <div class="experience-grid">
+            {% for product in experience_products %}
+            <article class="experience-card">
+
+                <button
+                    type="button"
+                    class="experience-image quick-view-trigger"
+                    data-id="{{ product.id }}"
+                    data-name="{{ product.name|escape }}"
+                    data-price="{{ product.price }}"
+                    data-description="{{ product.description|default:'A delicious bakery creation.'|escape }}"
+                    data-category="{{ product.get_product_type_display|escape }}"
+                    data-image="{% if product.image %}{{ product.image.url }}{% elif product.demo_image %}{{ product.demo_image }}{% endif %}"
+                    aria-label="View {{ product.name }} details"
+                >
+
+                    {% if product.image %}
+                        <img
+                            src="{{ product.image.url }}"
+                            alt="{{ product.name }}"
+                            loading="lazy"
+                        >
+                    {% elif product.demo_image %}
+                        <img
+                            src="{{ product.demo_image }}"
+                            alt="{{ product.name }}"
+                            loading="lazy"
+                        >
+                    {% else %}
+                        <span class="product-placeholder">
+                            <i class="fa-solid fa-cake-candles"></i>
+                        </span>
+                    {% endif %}
+
+                    <span class="view-overlay">
+                        Discover Flavour
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </span>
+
+                </button>
+
+                <div class="experience-card-info">
+                    <span>{{ product.get_product_type_display }}</span>
+                    <h3>{{ product.name }}</h3>
+                    <strong>₹{{ product.price }}</strong>
+                </div>
+
+            </article>
+            {% empty %}
+            <div class="empty-state">
+                Add cakes and pastries from your Django admin panel to display them here.
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- FULL MENU -->
+    <section class="one-section collection-section" id="collection">
+        <div class="section-heading">
+            <span class="eyebrow">MADE FOR YOUR MOMENTS</span>
+            <h2>Our sweet <em>collection.</em></h2>
+            <p>From everyday treats to celebration favourites, find something you love.</p>
+        </div>
+
+        <div class="collection-toolbar">
+            <div class="collection-filters" id="collection-filters">
+
+                <button type="button" class="filter-button active" data-filter="all">
+                    All Items
+                </button>
+
+                {% for category in categories %}
+                <button
+                    type="button"
+                    class="filter-button"
+                    data-filter="{{ category.slug }}"
+                >
+                    {{ category.name }}
+                </button>
+                {% endfor %}
+
+            </div>
+
+            <span class="product-count">
+                <span id="visible-product-count">{{ products|length }}</span> products
+            </span>
+        </div>
+
+        <div class="one-product-grid" id="product-grid">
+
+            {% for product in products %}
+            <article
+                class="one-product-card"
+                data-category="{% if product.category %}{{ product.category.slug }}{% else %}all{% endif %}"
+            >
+
+                <button
+                    type="button"
+                    class="one-product-image quick-view-trigger"
+                    data-id="{{ product.id }}"
+                    data-name="{{ product.name|escape }}"
+                    data-price="{{ product.price }}"
+                    data-description="{{ product.description|default:'A delicious handcrafted bakery creation.'|escape }}"
+                    data-category="{{ product.get_product_type_display|escape }}"
+                    data-image="{% if product.image %}{{ product.image.url }}{% else %}{{ product.demo_image|default:'' }}{% endif %}"
+                    aria-label="View {{ product.name }} details"
+                >
+
+                    {% if product.image %}
+                        <img
+                            src="{{ product.image.url }}"
+                            alt="{{ product.name }}"
+                            loading="lazy"
+                        >
+                    {% elif product.demo_image %}
+                        <img
+                            src="{{ product.demo_image }}"
+                            alt="{{ product.name }}"
+                            loading="lazy"
+                        >
+                    {% else %}
+                        <span class="product-placeholder">
+                            <i class="fa-solid fa-cake-candles"></i>
+                        </span>
+                    {% endif %}
+
+                    {% if product.is_featured %}
+                    <span class="product-badge">BESTSELLER</span>
+                    {% endif %}
+
+                    <span class="quick-view-label">
+                        Quick View <i class="fa-solid fa-plus"></i>
+                    </span>
+
+                </button>
+
+                <div class="one-product-info">
+                    <span class="product-category">
+                        {{ product.get_product_type_display }}
+                    </span>
+
+                    <h3>{{ product.name }}</h3>
+
+                    <p>
+                        {{ product.description|default:"A delicious handcrafted bakery creation."|truncatewords:13 }}
+                    </p>
+
+                    <div class="one-product-bottom">
+                        <strong>₹{{ product.price }}</strong>
+
+                        <button
+                            type="button"
+                            class="add-small quick-add"
+                            data-id="{{ product.id }}"
+                            data-name="{{ product.name|escape }}"
+                            data-price="{{ product.price }}"
+                            aria-label="Add {{ product.name }} to order"
+                        >
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </article>
+            {% empty %}
+            <div class="empty-state">
+                <i class="fa-solid fa-cookie-bite"></i>
+                <h3>Fresh creations coming soon!</h3>
+                <p>Add products through your Django admin panel.</p>
+            </div>
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section" id="about">
+        <div class="about-visual">
+            <div class="about-photo">
+                <img
+                    src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1000&q=85"
+                    alt="Freshly baked bakery pastries"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="about-stamp">
+                <i class="fa-solid fa-heart"></i>
+                <span>BAKED WITH LOVE</span>
+            </div>
+        </div>
+
+        <div class="about-copy">
+            <span class="eyebrow">A LITTLE ABOUT US</span>
+            <h2>Sweet moments.<br><em>Beautiful memories.</em></h2>
+
+            <p>
+                At Sweet Cravings Bakery, we believe every celebration
+                deserves something special. We love creating delightful
+                cakes and pastries that make ordinary moments memorable.
+            </p>
+
+            <p>
+                Whether you are celebrating a birthday, sharing a
+                special moment or simply treating yourself, there is
+                always something sweet waiting for you.
+            </p>
+
+            <a href="#collection" class="primary-button">
+                Explore Our Creations <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- BUILD YOUR CAKE -->
+    <section class="one-section build-section" id="build">
+        <div class="section-heading">
+            <span class="eyebrow">MADE JUST FOR YOU</span>
+            <h2>Build your dream <em>cake.</em></h2>
+            <p>Choose your preferences and create a cake idea for your special occasion.</p>
+        </div>
+
+        <div class="cake-builder">
+            <div class="builder-intro">
+                <div class="builder-icon">
+                    <i class="fa-solid fa-cake-candles"></i>
+                </div>
+                <h3>Your cake, your way.</h3>
+                <p>Tell us what you have in mind. We'll help make it special.</p>
+            </div>
+
+            <div class="builder-fields">
+                <label>
+                    Cake flavour
+                    <select id="cake-flavour">
+                        <option value="Chocolate">Chocolate</option>
+                        <option value="Vanilla">Vanilla</option>
+                        <option value="Red Velvet">Red Velvet</option>
+                        <option value="Butterscotch">Butterscotch</option>
+                        <option value="Strawberry">Strawberry</option>
+                        <option value="Black Forest">Black Forest</option>
+                    </select>
+                </label>
+
+                <label>
+                    Cake size
+                    <select id="cake-size">
+                        <option value="Half kg">Half kg</option>
+                        <option value="1 kg" selected>1 kg</option>
+                        <option value="1.5 kg">1.5 kg</option>
+                        <option value="2 kg">2 kg</option>
+                        <option value="3 kg">3 kg</option>
+                    </select>
+                </label>
+
+                <label>
+                    Cake shape
+                    <select id="cake-shape">
+                        <option value="Round">Round</option>
+                        <option value="Square">Square</option>
+                        <option value="Heart">Heart</option>
+                    </select>
+                </label>
+
+                <label>
+                    Occasion
+                    <select id="cake-occasion">
+                        <option value="Birthday">Birthday</option>
+                        <option value="Anniversary">Anniversary</option>
+                        <option value="Wedding">Wedding</option>
+                        <option value="Baby Shower">Baby Shower</option>
+                        <option value="Other celebration">Other celebration</option>
+                    </select>
+                </label>
+
+                <label class="builder-wide">
+                    Message on cake
+                    <input
+                        type="text"
+                        id="cake-message"
+                        maxlength="50"
+                        placeholder="e.g. Happy Birthday!"
+                    >
+                </label>
+            </div>
+
+            <div class="builder-result">
+                <div>
+                    <span>Your cake idea</span>
+                    <strong id="cake-summary">1 kg Chocolate Round Cake</strong>
+                </div>
+
+                <button type="button" class="primary-button" id="add-custom-cake">
+                    Add Cake Request <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="one-section reviews-section" id="reviews">
+        <div class="section-heading">
+            <span class="eyebrow">KIND WORDS</span>
+            <h2>Made sweeter by <em>you.</em></h2>
+            <p>Every celebration is special. Thank you for making us a part of yours.</p>
+        </div>
+
+        <div class="review-grid">
+            <article class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p>“Beautifully presented and absolutely delicious. The cake made our celebration even more special!”</p>
+                <strong>Happy Customer</strong>
+                <span>Celebration order</span>
+            </article>
+
+            <article class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p>“Loved the flavour and the freshness. Every bite was a little moment of happiness.”</p>
+                <strong>Happy Customer</strong>
+                <span>Bakery favourite</span>
+            </article>
+
+            <article class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p>“The perfect sweet treat for a special day. Can't wait to order again!”</p>
+                <strong>Happy Customer</strong>
+                <span>Special occasion</span>
+            </article>
+        </div>
+
+        <p class="review-disclaimer">
+            Demo testimonials – replace these with genuine customer reviews before launch.
+        </p>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+        <span class="eyebrow">LET'S MAKE IT SWEET</span>
+        <h2>Have a special craving?</h2>
+        <p>Choose your favourites or create a custom cake. We'd love to hear from you.</p>
+
+        <div class="contact-actions">
+            <button type="button" class="primary-button" id="contact-order-button">
+                View My Order <i class="fa-solid fa-bag-shopping"></i>
+            </button>
+
+            <a href="#collection" class="secondary-button">Explore the Menu</a>
+        </div>
+    </section>
+
+</main>
+
+<!-- PRODUCT QUICK VIEW POPUP -->
+<div class="modal-backdrop" id="product-modal" aria-hidden="true">
+    <div class="product-modal" role="dialog" aria-modal="true"
+         aria-labelledby="modal-product-name">
+
+        <button type="button" class="modal-close" data-close-modal aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="product-image">
+            <img
+                id="modal-product-image"
+                src=""
+                alt="Selected bakery product"
+                style="display: none;"
+            >
+
+            <span class="product-placeholder" id="modal-placeholder">
+                <i class="fa-solid fa-cake-candles"></i>
+            </span>
+        </div>
+
+        <div class="modal-product-info">
+            <span class="product-category" id="modal-product-category">BAKERY SPECIAL</span>
+            <h2 id="modal-product-name">Product name</h2>
+            <p id="modal-product-description"></p>
+            <strong class="modal-price" id="modal-product-price">₹0</strong>
+
+            <div class="modal-quantity-row">
+                <span>Quantity</span>
+
+                <div class="quantity-control">
+                    <button type="button" id="modal-quantity-minus"
+                            aria-label="Decrease quantity">−</button>
+                    <span id="modal-quantity">1</span>
+                    <button type="button" id="modal-quantity-plus"
+                            aria-label="Increase quantity">+</button>
+                </div>
+            </div>
+
+            <button type="button" class="primary-button modal-add-button"
+                    id="modal-add-to-cart">
+                Add to My Order <i class="fa-solid fa-bag-shopping"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ORDER CART POPUP -->
+<div class="cart-backdrop" id="cart-backdrop" aria-hidden="true">
+    <aside class="cart-panel" aria-labelledby="cart-title">
+
+        <div class="cart-heading">
+            <div>
+                <span class="eyebrow">YOUR SELECTION</span>
+                <h2 id="cart-title">My Order</h2>
+            </div>
+
+            <button type="button" class="modal-close" id="close-cart" aria-label="Close cart">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="cart-items" id="cart-items">
+            <div class="cart-empty">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <p>Your order is empty.</p>
+                <span>Explore our collection and add something sweet!</span>
+            </div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Estimated total</span>
+                <strong id="cart-total">₹0</strong>
+            </div>
+
+            <p class="cart-note">
+                Final pricing and availability will be confirmed by the bakery.
+            </p>
+
+            <button type="button" class="primary-button cart-continue" id="continue-shopping">
+                Continue Shopping
+            </button>
+
+            <button type="button" class="secondary-button cart-copy" id="copy-order">
+                <i class="fa-regular fa-copy"></i> Copy Order Details
+            </button>
+
+            <p class="cart-feedback" id="cart-feedback" aria-live="polite"></p>
+        </div>
+    </aside>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer one-footer">
+    <div class="footer-brand">
+        <a href="#home" class="brand">
+            <span class="brand-icon"><i class="fa-solid fa-cake-candles"></i></span>
+            <span>
+                <strong>Sweet Cravings</strong>
+                <small>ARTISAN BAKERY</small>
+            </span>
+        </a>
+
+        <p>Freshly Baked Happiness, Made Just for You.</p>
+    </div>
+
+    <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#experience">Flavours</a>
+        <a href="#collection">Our Menu</a>
+        <a href="#about">Our Story</a>
+        <a href="#build">Build Your Cake</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <div class="footer-bottom">
+        <span>© <span id="current-year"></span> Sweet Cravings Bakery.</span>
+        <span>Made with <i class="fa-solid fa-heart"></i> and sweetness.</span>
+    </div>
+</footer>
+
+<script src="{% static 'js/onepage.js' %}"></script>
+
+</body>
+</html>

@@ -1,0 +1,282 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Menu | Sweet Cravings Bakery</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/menu.css' %}">
+</head>
+
+<body>
+
+<header class="site-header">
+    <a href="{% url 'home' %}" class="brand">
+        <span class="brand-icon">
+            <i class="fa-solid fa-cake-candles"></i>
+        </span>
+        <span>
+            <strong>Sweet Cravings</strong>
+            <small>ARTISAN BAKERY</small>
+        </span>
+    </a>
+
+    <button class="menu-toggle" id="menu-toggle"
+            aria-label="Open navigation"
+            aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="navigation" id="navbar-menu">
+        <a href="{% url 'home' %}">Home</a>
+
+        <div class="nav-dropdown">
+            <a href="{% url 'menu' %}" class="nav-dropdown-trigger active-link">
+                Our Menu <i class="fa-solid fa-chevron-down"></i>
+            </a>
+
+            <div class="dropdown-menu">
+                <a href="{% url 'menu' %}">All Items</a>
+
+                {% for category in categories %}
+                <a href="{% url 'menu' %}?category={{ category.slug }}">
+                    {{ category.name }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <a href="{% url 'home' %}#experience">Flavour Experience</a>
+        <a href="{% url 'home' %}#about">About Us</a>
+        <a href="{% url 'home' %}#contact">Contact</a>
+    </nav>
+
+    <a href="#menu-products" class="header-order">
+        Explore Menu <i class="fa-solid fa-arrow-right"></i>
+    </a>
+</header>
+
+
+<main>
+
+<section class="menu-hero">
+    <span class="eyebrow">A WORLD OF SWEETNESS</span>
+
+    <h1>Our delicious <em>menu.</em></h1>
+
+    <p>
+        Discover handcrafted cakes, delightful pastries
+        and freshly baked treats made for every occasion.
+    </p>
+
+    <div class="menu-breadcrumb">
+        <a href="{% url 'home' %}">Home</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>Our Menu</span>
+    </div>
+</section>
+
+
+<section class="menu-content" id="menu-products">
+
+    <div class="menu-intro">
+        <div>
+            <span class="eyebrow">EXPLORE OUR COLLECTION</span>
+            <h2>Something for every <em>craving.</em></h2>
+        </div>
+
+        <p>
+            Choose your favourite category and find
+            something special to enjoy.
+        </p>
+    </div>
+
+
+    <div class="menu-category-grid">
+
+        <a href="{% url 'menu' %}"
+           class="menu-category-card {% if not selected_category %}category-selected{% endif %}">
+            <span class="category-icon"><i class="fa-solid fa-cookie-bite"></i></span>
+            <strong>All Items</strong>
+            <small>Explore everything</small>
+        </a>
+
+        {% for category in categories %}
+
+        <a href="{% url 'menu' %}?category={{ category.slug }}"
+           class="menu-category-card {% if selected_category == category.slug %}category-selected{% endif %}">
+
+            <span class="category-icon">
+                {% if category.slug == "cakes" %}
+                    <i class="fa-solid fa-cake-candles"></i>
+                {% elif category.slug == "pastries" %}
+                    <i class="fa-solid fa-stroopwafel"></i>
+                {% elif category.slug == "cupcakes" %}
+                    <i class="fa-solid fa-cupcake"></i>
+                {% elif category.slug == "cookies" %}
+                    <i class="fa-solid fa-cookie"></i>
+                {% else %}
+                    <i class="fa-solid fa-bread-slice"></i>
+                {% endif %}
+            </span>
+
+            <strong>{{ category.name }}</strong>
+            <small>Explore collection</small>
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+
+    <div class="menu-products-heading">
+        <div>
+            <span class="eyebrow">FRESHLY PREPARED</span>
+
+            <h2>
+                {% if selected_category %}
+                    {% for category in categories %}
+                        {% if category.slug == selected_category %}
+                            {{ category.name }}
+                        {% endif %}
+                    {% endfor %}
+                {% else %}
+                    Our bakery favourites
+                {% endif %}
+            </h2>
+        </div>
+
+        <span class="product-count">
+            {{ products|length }} ITEMS
+        </span>
+    </div>
+
+
+    <div class="product-grid menu-product-grid">
+
+        {% for product in products %}
+
+        <article class="product-card">
+
+            <a href="{{ product.get_absolute_url }}" class="product-image">
+
+                {% if product.image %}
+                <img src="{{ product.image.url }}"
+                     alt="{{ product.name }}"
+                     loading="lazy">
+                {% else %}
+                <div class="image-placeholder">
+                    <i class="fa-solid fa-cake-candles"></i>
+                    <span>Image coming soon</span>
+                </div>
+                {% endif %}
+
+                {% if product.is_featured %}
+                <span class="product-badge">BESTSELLER</span>
+                {% endif %}
+
+            </a>
+
+            <div class="product-info">
+
+                <span class="product-category">
+                    {{ product.category.name }}
+                </span>
+
+                <h3>
+                    <a href="{{ product.get_absolute_url }}">
+                        {{ product.name }}
+                    </a>
+                </h3>
+
+                <p>
+                    {{ product.description|default:"A delicious handcrafted bakery creation."|truncatewords:14 }}
+                </p>
+
+                <div class="product-bottom">
+                    <strong>₹{{ product.price }}</strong>
+
+                    <a href="{{ product.get_absolute_url }}"
+                       aria-label="View {{ product.name }}">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+            </div>
+        </article>
+
+        {% empty %}
+
+        <div class="empty-products">
+            <i class="fa-solid fa-cookie-bite"></i>
+            <h3>No products found</h3>
+            <p>Please explore another category or check back soon.</p>
+            <a href="{% url 'menu' %}" class="primary-button">
+                View All Products
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<section class="menu-contact">
+    <span class="eyebrow">MADE FOR YOUR CELEBRATIONS</span>
+    <h2>Looking for a custom cake?</h2>
+    <p>Let's create something beautiful for your special occasion.</p>
+
+    <a href="{% url 'home' %}#contact" class="primary-button">
+        Contact Us <i class="fa-solid fa-arrow-right"></i>
+    </a>
+</section>
+
+</main>
+
+
+<footer class="site-footer">
+    <div class="footer-brand">
+        <a href="{% url 'home' %}" class="brand">
+            <span class="brand-icon">
+                <i class="fa-solid fa-cake-candles"></i>
+            </span>
+            <span>
+                <strong>Sweet Cravings</strong>
+                <small>ARTISAN BAKERY</small>
+            </span>
+        </a>
+
+        <p>Freshly Baked Happiness, Made Just for You.</p>
+    </div>
+
+    <div class="footer-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'menu' %}">Our Menu</a>
+        <a href="{% url 'home' %}#experience">Flavours</a>
+        <a href="{% url 'home' %}#about">About Us</a>
+        <a href="{% url 'home' %}#contact">Contact</a>
+    </div>
+
+    <div class="footer-bottom">
+        <span>© <span id="current-year"></span> Sweet Cravings Bakery.</span>
+        <span>Made with <i class="fa-solid fa-heart"></i> and sweetness.</span>
+    </div>
+</footer>
+
+<script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>
